@@ -1,0 +1,18 @@
+# Keep downloaded media, third-party lyrics, local renders and credentials out of Git.
+/music/*
+!/music/.gitkeep
+/lyric/*
+!/lyric/.gitkeep
+/output/*
+!/output/.gitkeep
+/.work/
+/temp/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini
+.DS_Store

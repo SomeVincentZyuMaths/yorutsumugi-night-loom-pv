@@ -1,0 +1,22 @@
+* text=auto
+*.py text eol=lf
+# Include prose, even README.md and Markdown under docs/, in GitHub's language bar.
+*.md text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation
+*.txt text eol=lf
+*.json text eol=lf
+*.glsl text eol=lf
+*.lrc text eol=lf
+*.yrc text eol=lf
+*.srt text eol=lf
+*.cmd text eol=crlf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.mp3 binary
+*.m4a binary
+*.flac binary
+*.wav binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
