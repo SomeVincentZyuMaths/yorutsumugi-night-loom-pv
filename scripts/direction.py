@@ -43,6 +43,16 @@ STARTS=[s.start for s in SHOTS]
 def shot_at(t):return max(0,bisect_right(STARTS,t)-1)
 
 
+def motif_pose(shot,t):
+    """Rotate the sculpture in its own coordinates, before camera roll and zoom."""
+    u=t-shot.start;tilt,yaw,roll=shot.rotor
+    if shot.mesh in ('flower','aster'):
+        return tilt+.095*sin(.30*u),yaw+.14*sin(.20*u),roll+u*.023
+    if shot.mesh in ('moon','spindle','knot'):
+        return tilt+.12*sin(u*.23),yaw+u*(.108 if shot.mesh=='moon' else .17),roll+.06*sin(.24*u)
+    return tilt+.21*sin(.20*u),yaw+.36*sin(.15*u+.2),roll+.10*sin(.22*u)
+
+
 class Camera:
     def __init__(self,t,score,energy,beat):
         i=shot_at(t); a=b=i; k=0.

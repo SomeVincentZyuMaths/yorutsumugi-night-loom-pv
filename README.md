@@ -24,6 +24,8 @@ V2.1 是 V2 的排印小修：保留原有 11 个镜头与两朵花，换了英�
 
 ## B 站播放实拍
 
+[![哔哩哔哩｜播放《夜纺》文字 PV](https://img.shields.io/badge/Bilibili-Watch-00A1D6?style=for-the-badge&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1WE16zHEUD)
+
 播放到 **00:51**，左侧的日文与罗马音同步点亮，右侧是一轮由细线织成的月亮，中文译词留在下方。点击截图可查看原图。
 
 [![B 站播放器 00:51 的画面：左侧分两行排日文与罗马音，右侧是带朱红环线的三维月球，下方是中文译词。](docs/bilibili-playback-v2.1.png)](docs/bilibili-playback-v2.1.png)
@@ -48,6 +50,78 @@ uv pip install --python $py -r scripts/requirements.txt
 - **字体**：随库附 Noto Serif JP / SC 的重命名子集（[日文 OFL](assets/fonts/OFL.txt)、[中文 OFL](assets/fonts/OFL-SC.txt)）。西文 Palatino Linotype / Corbel 取自本机，不分发系统字体；可用 `YORU_TITLE_FONT`、`YORU_LABEL_FONT` 指定相应文件。
 
 分镜时间、罗马音对齐、离线重建和各版本校样见[制作手记](docs/production.md)。
+
+## 三维线刻图鉴
+
+按成片顺序收录 **11 张独立图版、9 种造型**。时间标记是对应镜头的起点；图版选用镜头内较容易认出轮廓的姿态，把原本在画面侧边的图形移到中央，保留对应的线模、墨色和纸纹。下文的「原型」是读图时可以对照的器物、自然现象或数学形状，并非对某件藏品或原专辑封面的复刻。
+
+安装上文的 Python 依赖后，运行 [`python scripts/render_plates.py`](scripts/render_plates.py) 即可重建 [`docs/plates/`](docs/plates) 中的 11 张 1280 × 720 JPG，不需要音频或歌词，也不会重渲视频。可加 `--out <目录>` 输出到别处。点击各图查看大图。
+
+### 01 · 纺锤 / Silk Spindle · `00:00.000`
+
+<a href="docs/plates/01-spindle.jpg"><img src="docs/plates/01-spindle.jpg" width="640" alt="深蓝纸面上的纺锤，朱线沿纱团外侧绕过"></a>
+
+**现实原型：[手纺用的纺锤](https://collections.vam.ac.uk/item/O361877/)，以及绕在锤杆上的纱团。** 两端露出的细杆给出中轴，交叉螺旋像层层卷起的纱，朱红色的一股则沿外壳走过。开场借这个形状交代了整片的「线」从哪里来。
+
+### 02 · 经纬织面 / Woven Silk · `00:17.120`
+
+<a href="docs/plates/02-loom.jpg"><img src="docs/plates/02-loom.jpg" width="640" alt="青色底上的经纬线弯成起伏织面"></a>
+
+**现实原型：[织物的经线与纬线](https://www.vam.ac.uk/articles/indian-textiles/)。** 织布时，纬线横穿绷起的经线；图形只取这两组走向，把它们画在同一张折起的曲面上。它不是织机模型，也没有逐根模拟纱线交替压上、穿下。
+
+### 03 · 环线月球 / Ringed Moon · `00:34.400`
+
+<a href="docs/plates/03-moon.jpg"><img src="docs/plates/03-moon.jpg" width="640" alt="浅色细线织出的月球，外围掠过一道朱红装饰环"></a>
+
+**现实原型：月球；画法借用地球仪的网格。** 密线撑出球体，红环像从前景绕到背后的排印标记。那道环是虚构装饰，不是月球的环系；暗部也不是按[月相](https://science.nasa.gov/moon/moon-phases/)做的天文模拟。
+
+### 04 · 初绽 / Layered Petals · `00:51.450`
+
+<a href="docs/plates/04-flower.jpg"><img src="docs/plates/04-flower.jpg" width="640" alt="暖纸上绕花心分层张开的薄线花瓣"></a>
+
+**现实原型：围绕花心放射排列、彼此掩叠的[花瓣](https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure)。** 程序不是在描一朵指定花种，而是让多组细线沿每一瓣弯折。浅色纸面让重叠的线也能看清，像从月夜翻到一页浅色的植物图谱。
+
+### 05 · 扭转带 / Twisted Ribbon · `01:09.080`
+
+<a href="docs/plates/05-ribbon.jpg"><img src="docs/plates/05-ribbon.jpg" width="640" alt="深蓝纸面上首尾反接、扭了半圈的莫比乌斯带"></a>
+
+**数学原型：[莫比乌斯带](https://mathworld.wolfram.com/MoebiusStrip.html)。** 剪一条纸带，把一端扭半圈再和另一端接起来，就能做出实体原型。图里的线格也以横向翻转后的次序首尾接合；跟着红色边缘走一圈，会到达起点横截面的另一边。**成片约 01:19 看到的就是这一件。**
+
+### 06 · 涟漪 / Sound Ripples · `01:24.910`
+
+<a href="docs/plates/06-wave.jpg"><img src="docs/plates/06-wave.jpg" width="640" alt="青色曲面像有偏心波源，朱线从一处波峰掠过"></a>
+
+**现实原型：水面受扰后传开的[涟漪](https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference)。** 模型把从偏心位置向外排列的起伏叠到一张本就弯曲的面上，再用线勾出波峰和凹谷。英文名里虽有 Sound，这不是从歌曲音轨画出的波形，也不是流体仿真。
+
+### 07 · 三叶结 / Trefoil Knot · `01:41.240`
+
+<a href="docs/plates/07-knot.jpg"><img src="docs/plates/07-knot.jpg" width="640" alt="暗红纸面上一条闭合的绳索打成三叶结"></a>
+
+**实物类比：给一根绳子打一个单结，再把两头接起来。** 数学上是 [`(2,3)` 环面结](https://mathworld.wolfram.com/TrefoilKnot.html)。图里的粗绳由 41 股细线沿同一条闭合中心线绕出，三瓣和交叉都是同一根绳的不同部分，并不是三个扣在一起的圆环。
+
+### 08 · 针眼 / Needle’s Eye · `02:05.720`
+
+<a href="docs/plates/08-eye.jpg"><img src="docs/plates/08-eye.jpg" width="640" alt="纤细线束绕出开孔，可见收束处和孔内的留白"></a>
+
+**现实原型：缝衣针上让线穿过的[小孔](https://www.londonmuseum.org.uk/collections/v/object-116805/needle/)。** 这里没有针杆和针尖，保留的是细线绕着开口收束、让中央仍可穿过的轮廓。它与三叶结形成反差：上一张看一根绳怎么打结，这一张看线还可以从哪里通过。
+
+### 09 · 经面回返 / Woven Silk · `02:15.460`
+
+<a href="docs/plates/09-loom.jpg"><img src="docs/plates/09-loom.jpg" width="640" alt="暮紫色的经纬织面从斜侧展开，朱线横过中段"></a>
+
+**现实原型仍是织物的经纬。** 这一镜复用第 02 张的线模，换成更斜的姿态和暮紫配色，让曲面的前后翻折更明显。前一张在交代线如何织成面；这一张更像完成的薄绸被风掀起。
+
+### 10 · 盛放 / Open Blossom · `02:31.860`
+
+<a href="docs/plates/10-aster.jpg"><img src="docs/plates/10-aster.jpg" width="640" alt="暖纸上一朵盛放的多层大花，外瓣舒展，花心密集"></a>
+
+**现实原型：盛开时多层向外舒展的花瓣。** 它沿用第 04 张的花形规则，增加外面两层的花瓣数量，也增加每瓣的细线，让轮廓比第一次开花更饱满。`aster` 是内部模型名，不是对真实紫菀属植物的描绘。
+
+### 11 · 收线 / Silk Spindle · `02:52.470`
+
+<a href="docs/plates/11-spindle.jpg"><img src="docs/plates/11-spindle.jpg" width="640" alt="片尾回到倾向另一侧的蓝底纺锤，红线重绕到纱团上"></a>
+
+**回到开场同一支纺锤。** 线模没有换，转到更直立的姿态后，朱线也从另一面绕过。织面、结和花都看完了，片尾用一根重新绕回锤杆的线收束。
 
 ## 署名与权利联系
 

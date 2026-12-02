@@ -1,7 +1,7 @@
 """Art direction: NIGHT LOOM / 夜纺. Composited in print order, then filmed through the moving camera."""
 from bisect import bisect_right
 from math import sin,cos,pi,atan2,hypot
-from direction import SHOTS,STARTS,END,Camera,shot_at,path_point,blend,clamp,ease,mix
+from direction import SHOTS,STARTS,END,Camera,shot_at,path_point,blend,clamp,ease,mix,motif_pose
 from typecase import Typecase,IDENTITY,tint
 from score import Score
 from project import WORK
@@ -212,11 +212,5 @@ class Film:
         g=self.g;p=cam.palette
         for j,k in cam.stages:
             if k<.001:continue
-            s=SHOTS[j];v=cam.view(j,.96);ax,ay=v.at(*s.art);u=t-s.start
-            tilt,yaw,roll=s.rotor
-            if s.mesh in ('flower','aster'):
-                angles=(tilt+.095*sin(.30*u),yaw+.14*sin(.20*u),roll+u*.023)
-            elif s.mesh in ('moon','spindle','knot'):
-                angles=(tilt+.12*sin(u*.23),yaw+u*(.108 if s.mesh=='moon' else .17),roll+.06*sin(.24*u))
-            else:angles=(tilt+.21*sin(.20*u),yaw+.36*sin(.15*u+.2),roll+.10*sin(.22*u))
-            g.sculpture(s.mesh,(ax,ay),s.size*v.scale*(1+.008*bass+.005*beat),angles,v.angle,ease(min(1.,k*1.85)),t,p,beat,attack)
+            s=SHOTS[j];v=cam.view(j,.96);ax,ay=v.at(*s.art)
+            g.sculpture(s.mesh,(ax,ay),s.size*v.scale*(1+.008*bass+.005*beat),motif_pose(s,t),v.angle,ease(min(1.,k*1.85)),t,p,beat,attack)

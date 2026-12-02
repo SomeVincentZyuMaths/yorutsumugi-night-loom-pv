@@ -7,7 +7,8 @@
 *.glsl text eol=lf
 *.lrc text eol=lf
 *.yrc text eol=lf
-*.srt text eol=lf linguist-language=SubRip-Text linguist-detectable
+# Count the two intentionally published SRT tracks, even though the exporter can recreate them.
+*.srt text eol=lf linguist-language=SubRip-Text linguist-detectable -linguist-documentation -linguist-vendored -linguist-generated
 *.cmd text eol=crlf
 .gitignore text eol=lf
 .gitattributes text eol=lf
