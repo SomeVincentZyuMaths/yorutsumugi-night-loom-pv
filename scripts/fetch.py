@@ -62,6 +62,20 @@ def bilingual(raw, refresh):
     export(LYRIC / f'{TITLE}.ja-zh.srt',textdata('\n\n'.join(blocks)),refresh)
 
 
+def fetch_timed_lyrics(refresh=False):
+    """Fetch and save only the single's timed texts. No audio, account, or FFmpeg."""
+    LYRIC.mkdir(parents=True, exist_ok=True)
+    api = f'{BASE}/api/song/lyric/v1?id={TRACK}&lv=-1&kv=-1&tv=-1&rv=-1&yv=-1&ytv=-1&yrv=-1'
+    data = json.loads(request(api))
+    assert data.get('code') == 200
+    raw = {k: data.get(k, {}).get('lyric','') for k in ('lrc','tlyric','yrc','ytlrc')}
+    assert lrc_rows(raw['lrc']) and lrc_rows(raw['tlyric']) and lrc_rows(raw['ytlrc']) and re.search(r'^\[\d+,\d+\]\(\d+,',raw['yrc'],re.M)
+    for key, suffix in [('tlyric','zh-Hans.lrc'),('yrc','ja.yrc'),('ytlrc','zh-Hans.wordtime.lrc')]:
+        export(LYRIC / f'{TITLE}.{suffix}',textdata(raw[key]),refresh)
+    bilingual(raw,refresh)
+    return api, data, len(lrc_rows(raw['lrc'])), len(lrc_rows(raw['tlyric']))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--refresh', action='store_true'); ap.add_argument('--local-formats',action='store_true',help='Regenerate the standardized LRC/SRT from local tracks only.');args = ap.parse_args()
@@ -80,20 +94,13 @@ def main():
         duration = float(probe['format']['duration'])
         assert probe['streams'][0]['codec_name'] == 'mp3' and abs(duration - detail['duration']/1000) < 1.5, (duration, detail['duration'])
     export(AUDIO, audio, args.refresh)
-    api = f'{BASE}/api/song/lyric/v1?id={TRACK}&lv=-1&kv=-1&tv=-1&rv=-1&yv=-1&ytv=-1&yrv=-1'
-    data = json.loads(request(api))
-    assert data.get('code') == 200
-    raw = {k: data.get(k, {}).get('lyric','') for k in ('lrc','tlyric','yrc','ytlrc')}
-    assert lrc_rows(raw['lrc']) and lrc_rows(raw['tlyric']) and re.search(r'^\[\d+,\d+\]\(\d+,',raw['yrc'],re.M)
-    for key, suffix in [('tlyric','zh-Hans.lrc'),('yrc','ja.yrc'),('ytlrc','zh-Hans.wordtime.lrc')]:
-        if raw[key]: export(LYRIC / f'{TITLE}.{suffix}',textdata(raw[key]),args.refresh)
-    ja, zh = lrc_rows(raw['lrc']), lrc_rows(raw['tlyric']);bilingual(raw,args.refresh)
+    api, data, ja_count, zh_count = fetch_timed_lyrics(args.refresh)
     meta = {'song_id':TRACK, 'title':TITLE,'artists':[a['name'] for a in detail['artists']],
             'source':f'{BASE}/song?id={TRACK}','public_audio':url, 'lyrics_endpoint':api,
             'duration_s':duration, 'source_bitrate':probe['format'].get('bit_rate'), 'sha256':hashlib.sha256(audio).hexdigest(),
             'lyric_contributor':data.get('lyricUser',{}).get('nickname'), 'translation_contributor':data.get('transUser',{}).get('nickname')}
     export(LYRIC / 'source.json',textdata(json.dumps(meta,ensure_ascii=False,indent=2)),args.refresh)
-    print(f'OK: track {TRACK}, {duration:.3f}s, {len(ja)} LRC / {len(zh)} translation rows; full MP3 + YRC verified.')
+    print(f'OK: track {TRACK}, {duration:.3f}s, {ja_count} LRC / {zh_count} translation rows; full MP3 + YRC verified.')
 
 
 if __name__ == '__main__': main()

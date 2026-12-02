@@ -99,4 +99,4 @@ uv pip install --python $py -r scripts/requirements.txt
 
 - 单曲版网易云歌曲 ID `1883383605`，不是同名专辑里的另一条记录。`lyric/source.json` 保存公开来源、原始音频哈希及平台贡献者字段；中文 LRC 另保留原 `by` 标签。
 - `assets/fonts/NightLoomMincho.ttf`（Noto Serif JP）与 `assets/fonts/NightLoomSongSC.ttf`（Noto Serif SC，580）是重命名的字体子集；各自授权见 `assets/fonts/OFL.txt`、`assets/fonts/OFL-SC.txt`。可选重建脚本是 `scripts/subset_font.py`、`scripts/subset_sc.py`（另需 `fonttools`）；正常渲染不需要重建或下载字体。
-- 仓库只准备收录代码、开源字体、说明和空目录占位。下载的音频、歌词、导出视频及核验产物均由 `.gitignore` 排除。公开发布带原曲或译词的成片前，请另行确认相应使用授权。
+- `music/`、`lyric/`、`output/` 中的素材和成片仍不入库。独立发布的两轨 SRT 位于 `subtitles/`，共用单曲逐字版的句起止，不采用专辑版时标；使用方法见[仓库首页](../README.md)。

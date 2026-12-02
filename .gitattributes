@@ -7,7 +7,7 @@
 *.glsl text eol=lf
 *.lrc text eol=lf
 *.yrc text eol=lf
-*.srt text eol=lf
+*.srt text eol=lf linguist-language=SubRip-Text linguist-detectable
 *.cmd text eol=crlf
 .gitignore text eol=lf
 .gitattributes text eol=lf
