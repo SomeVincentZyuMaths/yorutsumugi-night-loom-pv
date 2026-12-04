@@ -42,7 +42,10 @@ class Film:
             for k in range(7):
                 a=start+extent*k/6+t*.008*(-1 if j%2 else 1);ll=8 if k in (0,3,6) else 4
                 c.line(ax+(r+3)*cos(a),ay+(r+3)*sin(a),ax+(r+3+ll)*cos(a),ay+(r+3+ll)*sin(a),1.15,tint(metal,.56*alpha))
-        c.view=cam.view(j,.53); head=(.04+t*.037+j*.146)%1
+        self.thread(j,t,cam,alpha,beat)
+
+    def thread(self,j,t,cam,alpha,beat):
+        c=self.c;red=cam.palette[3];c.view=cam.view(j,.53); head=(.04+t*.037+j*.146)%1
         last=path_point(0,j)
         for k in range(1,132):
             u=k/131; xx,yy=path_point(u,j);yy+=9*sin(u*10+t*.51+j); close=clamp(1-abs((u-head+.5)%1-.5)/.048)
