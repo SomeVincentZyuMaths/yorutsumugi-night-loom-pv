@@ -1,4 +1,4 @@
-"""Three matched 10-second V2.1 thread studies, never a replacement master."""
+"""V2.1 thread studies and the selected full-length C master for Bilibili."""
 import argparse
 from math import exp
 import subprocess
@@ -7,7 +7,7 @@ import moderngl as gl
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
-from direction import SHOTS, path_point
+from direction import END, SHOTS, path_point
 from glass import TYPE_V, uniforms
 from project import AUDIO, ROOT
 from render import encode
@@ -18,6 +18,8 @@ from v21 import Film21, PrintGlass
 START, STOP, FPS = 47., 57., 60
 STUDY = ROOT / 'temp' / '02.1-波形试镜'
 OUT = ROOT / 'output' / '02.1-波形试镜'
+MASTER_DIR = '02.1-C双面波纹换源版'
+MASTER = ROOT / 'output' / MASTER_DIR / '夜纺 V2.1 - C双面波纹 - 1080p60.mp4'
 NAMES = {'A': '一根丝线', 'B': '丝线与短柱', 'C': '双面波纹'}
 X = np.linspace(80., 1840., 12)             # low to high, even on right-hand plates
 KNOTS = np.r_[-120., X, 2060.]
@@ -152,9 +154,22 @@ class WaveFilm(Film21):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--style', choices=['all', *NAMES], default='all')
-    ap.add_argument('--replace', action='store_true', help='Replace selected trial files only.')
-    args = ap.parse_args(); keys = list(NAMES) if args.style=='all' else [args.style]
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument('--style', choices=['all', *NAMES], default='all')
+    action.add_argument('--master-c', action='store_true', help='Full C with watermark-safe credits in a separate folder.')
+    ap.add_argument('--replace', action='store_true', help='Replace only the file(s) selected by this command.')
+    args = ap.parse_args()
+    if args.master_c:
+        if MASTER.exists() and not args.replace: raise FileExistsError(MASTER)
+        film = WaveFilm(); film.style = 'C'
+        # At the supplied player scale the white signature begins near design x=1550.
+        # Keep even the right edge of the smaller VOCAL line at x=1504.
+        film.credit_dx = -320
+        assert abs(film.score.duration-END) < 1/FPS
+        encode(film,0.,END,FPS,MASTER,'auto',args.replace,work=ROOT/'temp'/MASTER_DIR/'.runtime',
+               title='よるつむぎ — 夜纺 | NIGHT LOOM V2.1 · C 双面波纹')
+        return
+    keys = list(NAMES) if args.style=='all' else [args.style]
     paths = {k: OUT / f'{k} - {NAMES[k]}.mp4' for k in keys}
     for path in paths.values():
         if path.exists() and not args.replace: raise FileExistsError(path)

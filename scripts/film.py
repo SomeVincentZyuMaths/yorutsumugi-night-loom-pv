@@ -18,6 +18,7 @@ def stamp(c,x,y,col,scale=1.):
 class Film:
     glass_type=Glass
     typecase_type=Typecase
+    credit_dx=0  # horizontal offset of the fixed two-line credit; original editions keep zero
 
     def __init__(self,w=1920,h=1080,*,work=WORK):
         self.score=Score(work);self.readings=load_readings();self.g=self.glass_type(w,h);self.c=self.typecase_type(self.g.ctx);self.times=[q.start for q in self.score.cues]
@@ -68,8 +69,9 @@ class Film:
         c=self.c;c.view=IDENTITY;p=cam.palette;ink,red,muted=p[2:5];s=SHOTS[stage]
         stamp(c,108,78,tint(red),1.13);c.label('masthead','NIGHT LOOM',149,85,24,tint(ink),3.3)
         c.label('micro','SOUND INTO THREAD',150,111,14.5,tint(muted),1.9)
-        c.text('MIMI',1576,84,24,tint(ink),'roman',.8,'right');c.line(1600,67,1589,89,1.5,tint(red))
-        c.text('初音ミク',1615,85,24,tint(ink),'jp',1.3);c.label('micro','VOCAL  /  01',1824,110,14.5,tint(muted),1.7,'right')
+        dx=self.credit_dx
+        c.text('MIMI',1576+dx,84,24,tint(ink),'roman',.8,'right');c.line(1600+dx,67,1589+dx,89,1.5,tint(red))
+        c.text('初音ミク',1615+dx,85,24,tint(ink),'jp',1.3);c.label('micro','VOCAL  /  01',1824+dx,110,14.5,tint(muted),1.7,'right')
         # The folio and chapter edges remain stable while the wall behind them travels.
         c.line(94,948,1826,948,1.1,tint(muted,.45));prog=clamp(t/END)
         c.line(94,948,94+1732*prog,948,1.85,tint(red,.9))

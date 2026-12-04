@@ -23,6 +23,7 @@ def main():
     mode = m.add_mutually_exclusive_group()
     mode.add_argument('--preview', action='store_true', help='12-second excerpt with sound.')
     mode.add_argument('--full', action='store_true', help='Also build the share edition and run full QC.')
+    mode.add_argument('--wave-c', action='store_true', help='Build the full-length C waveform replacement in its own folder.')
     m.add_argument('--replace', action='store_true', help='Explicitly replace existing V2.1 video outputs.')
     c = stages.add_parser('covers', help='Render the three standalone JPEGs, without audio or lyrics.')
     c.add_argument('--out', type=Path, help='Override the default V2.1 output directory.')
@@ -33,8 +34,12 @@ def main():
         run('fetch.py', *(['--local-formats'] if args.offline else []))
         run('romaji.py', *(['--local'] if args.offline else []))
     elif args.stage == 'mv':
-        action = 'preview' if args.preview else 'all' if args.full else 'master'
-        run('v21_release.py', action, *(['--replace'] if args.replace else []))
+        replace = ['--replace'] if args.replace else []
+        if args.wave_c:
+            run('wave_trials.py', '--master-c', *replace)
+        else:
+            action = 'preview' if args.preview else 'all' if args.full else 'master'
+            run('v21_release.py', action, *replace)
     else:
         opts = ['--proof'] if args.proof else []
         for flag in ('out','overview'):
